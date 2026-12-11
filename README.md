@@ -13,6 +13,7 @@ robots.txt / sitemap.xml / site.webmanifest
 assets/css/style.css
 assets/js/tracking.js   [QH4 SLOT 7] checkout, WhatsApp, rótulos de conversão
 assets/js/main.js       interações, depoimentos, eventos de dataLayer
+assets/video/           recado-pablo.mp4 (vídeo do Pablo)
 assets/img/             fotos do Pablo, fotos de obra do Instagram, capa do vídeo, og.jpg, ícones
                         (os ícones de marmoraria estão inline no index.html, como <symbol>)
 TRACKING-QH4.md     onde colar GTM, Pixel e conversões
@@ -21,7 +22,7 @@ TRACKING-QH4.md     onde colar GTM, Pixel e conversões
 ## Como publicar na Hostinger (FTP)
 
 1. **Faça backup** da pasta `public_html` atual (o WordPress). Baixe pelo Gerenciador de Arquivos ou pelo FTP.
-2. **Não apague `wp-content/uploads`.** O vídeo da página está em `/wp-content/uploads/2026/01/IMG_0407-1.mp4`. Se for remover o WordPress, copie esse .mp4 para `assets/video/` e troque o caminho no `<source>` do index.html.
+2. O vídeo do Pablo já vai junto, em `assets/video/recado-pablo.mp4` (19 MB, otimizado para começar a tocar antes de baixar inteiro). A página não depende mais do WordPress.
 3. Envie todo o conteúdo desta pasta para a raiz de `public_html` (inclusive o `.htaccess`, que fica oculto em alguns clientes FTP).
 4. O `.htaccess` novo substitui o do WordPress e define `index.html` como página inicial. Se preferir manter o WordPress acessível, renomeie o `index.php` dele em vez de apagar.
 5. Abra almeidamarmorista.com.br em aba anônima e teste os botões de compra.
