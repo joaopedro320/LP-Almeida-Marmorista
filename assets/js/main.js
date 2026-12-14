@@ -30,6 +30,24 @@
     const y = scrollY; nav.classList.toggle("some", y > 400 && y > ultimo); ultimo = y;
   }, { passive: true });
 
+  /* barra fixa de compra (celular): aparece depois do hero, some na oferta/final */
+  const barra = document.getElementById("barra-cta");
+  if (barra) {
+    const hero = document.querySelector(".hero"), alvos = [...document.querySelectorAll("#oferta, .final, .rodape")];
+    const vis = new Set();
+    const atualiza = () => {
+      const on = scrollY > hero.offsetHeight * .8 && vis.size === 0;
+      barra.classList.toggle("on", on); document.body.classList.toggle("tem-barra", on);
+      barra.setAttribute("aria-hidden", on ? "false" : "true");
+      barra.querySelector("a").tabIndex = on ? 0 : -1;
+    };
+    if ("IntersectionObserver" in window) {
+      const iob = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); atualiza(); });
+      alvos.forEach(a => iob.observe(a));
+    }
+    addEventListener("scroll", atualiza, { passive: true }); atualiza();
+  }
+
   /* obras do Instagram */
   const obras = [
     { f: "obra-chapa-exotica", t: "Essa chapa aqui pesa mais que muita gente", a: "Chapa de pedra exótica em pé na obra" },

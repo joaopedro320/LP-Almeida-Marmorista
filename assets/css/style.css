@@ -34,7 +34,7 @@ p{margin:0}
 .escuro .pilula{color:var(--lima)}
 
 /* botões */
-.btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 8px 0 26px;border-radius:999px;background:var(--lima);color:var(--tinta);font:600 16px/1 Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 8px 0 28px;border-radius:999px;background:var(--lima);color:var(--tinta);font:700 17px/1 Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--tinta);transform:translateY(101%);transition:transform .35s var(--ease);z-index:-1}
 .btn:hover{color:var(--lima)}
 .btn:hover::before{transform:none}
@@ -42,6 +42,12 @@ p{margin:0}
 .btn .bola .ic{width:18px;height:18px}
 .btn:hover .bola{transform:rotate(45deg);background:var(--lima);color:var(--tinta)}
 .btn:active{transform:scale(.97)}
+/* botão grande e pulsante (CTAs de compra) */
+.btn-xl{min-height:72px;padding:0 10px 0 34px;font-size:clamp(17px,1.6vw,20px);gap:16px;box-shadow:0 18px 40px -18px rgba(120,160,20,.9)}
+.btn-xl .bola{width:52px;height:52px}
+.btn-xl .bola .ic{width:22px;height:22px}
+.btn-pulsa{animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(200,240,75,.75)}70%{box-shadow:0 0 0 18px rgba(200,240,75,0)}100%{box-shadow:0 0 0 0 rgba(200,240,75,0)}}
 .btn-borda{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--texto);padding:0 24px}
 .btn-borda::before{background:var(--texto)}
 .btn-borda:hover{color:#fff}
@@ -237,7 +243,7 @@ p{margin:0}
 .prof .fotos{position:relative;aspect-ratio:1/1.02}
 .prof .fotos .f1{position:absolute;inset:0 18% 14% 0;border-radius:var(--r-g);overflow:hidden;background:var(--verde)}
 .prof .fotos .f1::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,#1C7A66,transparent)}
-.prof .fotos .f1 img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:110%;max-width:none}
+.prof .fotos .f1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .prof .fotos .f2{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:3/4;border-radius:var(--r-m);overflow:hidden;border:6px solid var(--fundo);box-shadow:0 30px 50px -30px rgba(0,0,0,.5)}
 .prof .fotos .f2 img{width:100%;height:100%;object-fit:cover}
 .prof .fotos .selo-g{position:absolute;left:-14px;top:22px;width:118px;height:118px;color:var(--texto)}
@@ -313,7 +319,26 @@ p{margin:0}
 .final h2{max-width:16ch;margin:16px 0 14px}
 .final p{color:#AEB7B2;max-width:46ch;margin-bottom:28px}
 .final .img{position:relative;align-self:end;display:flex;justify-content:center}
-.final .img img{width:100%;max-width:460px;height:auto}
+.final .img{padding-top:24px}
+.final .img img{width:100%;max-width:440px;height:auto}
+
+/* ================= CONVERSÃO (entre seções) ================= */
+.conv{padding:clamp(18px,3vw,34px) 0}
+.conv .caixa{position:relative;overflow:hidden;background:var(--tinta);color:#fff;border-radius:var(--r-g);padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:1.25fr auto;gap:clamp(22px,4vw,48px);align-items:center}
+.conv .caixa::before{content:"";position:absolute;width:460px;height:460px;right:-120px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(200,240,75,.28),transparent 65%);pointer-events:none}
+.conv .pilula{color:var(--lima)}
+.conv h2{font-size:clamp(28px,3.6vw,44px);margin:14px 0 10px;max-width:20ch}
+.conv .txt p{color:#AEB7B2;max-width:48ch}
+.conv .acao{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.conv .pagto{display:flex;align-items:center;gap:8px;font-size:13px;color:#AEB7B2}
+.conv .pagto .ic{width:16px;height:16px}
+
+.barra-cta{position:fixed;left:10px;right:10px;bottom:10px;z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--tinta);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);transform:translateY(160%);transition:transform .4s var(--ease)}
+.barra-cta.on{transform:none}
+.barra-cta b{display:block;font:600 14px/1.2 Poppins}
+.barra-cta small{display:block;font-size:11px;color:#9AA49F}
+.barra-cta .btn{min-height:50px;font-size:15px;padding:0 6px 0 20px}
+.barra-cta .btn .bola{width:38px;height:38px}
 
 /* ================= RESPONSIVO ================= */
 @media (max-width:980px){
@@ -329,6 +354,12 @@ p{margin:0}
   .missao .cards{grid-template-columns:repeat(2,1fr)}
   .final .img img{max-width:340px}
   .prof .fotos{max-width:520px}
+  .conv .caixa{grid-template-columns:1fr}
+  .conv .acao{align-items:stretch}
+  .conv .btn,.oferta .btn-xl,.final .btn-xl,.faq .btn-xl,.prof .btn-xl,.video .btn-xl{width:100%;justify-content:space-between}
+  .barra-cta{display:flex}
+  body.tem-barra .wa{bottom:92px}
+  .rodape{padding-bottom:96px}
 }
 @media (max-width:600px){
   .hero .cartao{padding-top:100px;border-radius:0 0 36px 36px;min-height:0}
@@ -346,6 +377,7 @@ p{margin:0}
   .hero .ctas .btn{min-height:46px}
   .dep .nuvem{min-height:0;display:flex;flex-wrap:wrap;gap:8px}
   .bolha{position:static;max-width:100%}
-  .prof .fotos .f1 img{width:100%}
   .tocador .onda{display:none}
+  .btn-xl{min-height:66px;padding:0 8px 0 24px;font-size:17px}
+  .btn-xl .bola{width:48px;height:48px}
 }
